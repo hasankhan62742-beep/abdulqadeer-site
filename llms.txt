@@ -1,0 +1,29 @@
+# Qadeer Automations
+
+> Qadeer Automations is an AI automation agency founded by Abdul Qadeer, an AI/ML engineer, automation specialist and web developer. It builds practical AI systems for small businesses: AI chatbots and receptionists, workflow automation, WhatsApp automation, dashboards, predictive analytics, and custom websites and web applications. The goal is simple: remove busywork so owners save hours every week and never miss a customer.
+
+## Services
+
+- [Business Automation](https://abdulqadeerml.com/services/business-automation/): Automate repetitive business processes end to end.
+- [AI Chatbot Development](https://abdulqadeerml.com/services/ai-chatbot-development/): Chatbots that answer customers 24/7 on web and WhatsApp.
+- [Predictive Analytics](https://abdulqadeerml.com/services/predictive-analytics/): Machine-learning models that forecast demand, churn and risk.
+- [AI & Machine Learning](https://abdulqadeerml.com/services/ai-machine-learning/): Custom ML models trained on your business data.
+- [Dashboards & Business Intelligence](https://abdulqadeerml.com/services/dashboards-business-intelligence/): Live dashboards that turn scattered data into decisions.
+- [Web Application Development](https://abdulqadeerml.com/services/web-application-development/): Fast, modern websites and web apps.
+- [Management Systems](https://abdulqadeerml.com/services/management-systems/): Custom systems to run schools, clinics and operations.
+- [API Integrations](https://abdulqadeerml.com/services/api-integrations/): Connect the tools you already use so data flows automatically.
+- [AI Marketing](https://abdulqadeerml.com/services/ai-marketing/): AI-assisted marketing systems for small businesses.
+
+## Key pages
+
+- [Home](https://abdulqadeerml.com/): AI automation for small businesses.
+- [Services](https://abdulqadeerml.com/services): All services in one place.
+- [Solutions](https://abdulqadeerml.com/solutions): Systems built for how your industry works.
+- [About Abdul Qadeer](https://abdulqadeerml.com/about): Founder of Qadeer Automations, AI/ML engineer and web developer.
+- [Contact](https://abdulqadeerml.com/contact): Book a free strategy call.
+
+## Insights
+
+Practical guides for small-business owners on automation, AI agents, chatbots and choosing the right CRM for their trade. Every article answers one real question owners search for, with sourced facts and a short FAQ.
+
+- [All articles](https://abdulqadeerml.com/insights/)
