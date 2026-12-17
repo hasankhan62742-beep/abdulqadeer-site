@@ -1,4 +1,4 @@
-# QADEER AUTOMATIONS — WEBSITE KNOWLEDGE BASE (for the site chatbot)
+# ZYRION — WEBSITE KNOWLEDGE BASE (for the site chatbot)
 # This file is the bot's ONLY source of facts. If something is not written here,
 # the bot must say it does not know and offer WhatsApp / a free call instead.
 # To update the bot: edit this file, place it at the website root (so it is
