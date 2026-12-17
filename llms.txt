@@ -1,6 +1,6 @@
-# Qadeer Automations
+# ZYRION
 
-> Qadeer Automations is an AI automation agency founded by Abdul Qadeer, an AI/ML engineer, automation specialist and web developer. It builds practical AI systems for small businesses: AI chatbots and receptionists, workflow automation, WhatsApp automation, dashboards, predictive analytics, and custom websites and web applications. The goal is simple: remove busywork so owners save hours every week and never miss a customer.
+> ZYRION is an AI automation agency founded by Abdul Qadeer, an AI/ML engineer, automation specialist and web developer. It builds practical AI systems for small businesses: AI chatbots and receptionists, workflow automation, WhatsApp automation, dashboards, predictive analytics, and custom websites and web applications. The goal is simple: remove busywork so owners save hours every week and never miss a customer.
 
 ## Services
 
@@ -19,7 +19,7 @@
 - [Home](https://abdulqadeerml.com/): AI automation for small businesses.
 - [Services](https://abdulqadeerml.com/services): All services in one place.
 - [Solutions](https://abdulqadeerml.com/solutions): Systems built for how your industry works.
-- [About Abdul Qadeer](https://abdulqadeerml.com/about): Founder of Qadeer Automations, AI/ML engineer and web developer.
+- [About Abdul Qadeer](https://abdulqadeerml.com/about): Founder of ZYRION, AI/ML engineer and web developer.
 - [Contact](https://abdulqadeerml.com/contact): Book a free strategy call.
 
 ## Insights

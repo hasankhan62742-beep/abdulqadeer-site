@@ -7,7 +7,7 @@
 # Last rebuilt: 2026-11-22, from the live site (5-page redesign + 9 services).
 
 ## WHO WE ARE
-- Qadeer Automations — an AI and automation practice for small businesses.
+- ZYRION — an AI and automation practice for small businesses.
 - Founder: Muhammad Abdul Qadeer, AI/ML engineer. Based in Pakistan, working worldwide, remote-first.
 - The promise on the homepage: "Your Business. Working While You Sleep."
 - "Small businesses lose customers to slow replies, missed calls and manual work. Practical AI fixes that — answering customers, chasing follow-ups and keeping your business moving around the clock. No hype, no jargon."
