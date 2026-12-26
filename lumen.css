@@ -53,3 +53,36 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
 [class*="card"] { border-radius: 10px; }
 a:hover { text-decoration-color: oklch(80% 0.15 62); }
 :focus-visible { outline-color: oklch(80% 0.15 62); }
+
+/* ===== Fix pass 26 Dec 2026 (browser-check shortcomings) ===== */
+:root { --gl: oklch(80% 0.15 62 / 0.22); --glass: oklch(96% 0.01 300 / 0.04); }
+/* 1. Solid blurred sticky header — text no longer shows through on scroll */
+.nav-shell {
+  background: oklch(12.5% 0.027 290 / 0.96) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid oklch(27% 0.034 290) !important;
+  box-shadow: 0 10px 34px oklch(4% 0.02 290 / 0.45) !important;
+  z-index: 900 !important;
+}
+.nav-links { border-color: oklch(80% 0.15 62 / 0.22) !important; }
+/* 2. Secondary/ghost buttons on brass palette (was leftover teal outline) */
+.btn-ghost, .btn-lime {
+  border: 1px solid oklch(80% 0.15 62 / 0.55) !important;
+  color: oklch(96% 0.01 300) !important;
+  background: oklch(80% 0.15 62 / 0.06) !important;
+}
+.btn-ghost:hover, .btn-lime:hover { border-color: oklch(80% 0.15 62) !important; background: oklch(80% 0.15 62 / 0.14) !important; }
+/* 3. Tighter section rhythm — removes the big empty gap before WHY ZYRION */
+.section { padding: 84px 0; }
+@media (max-width: 760px) { .section { padding: 60px 0; } }
+/* 4. Article hero: remove leftover dark-green band/glow */
+main .hero, section.hero {
+  background:
+    radial-gradient(900px 480px at 85% 0%, oklch(80% 0.15 62 / 0.10), transparent 60%),
+    radial-gradient(820px 480px at 0% 105%, oklch(72% 0.15 12 / 0.06), transparent 60%),
+    linear-gradient(180deg, oklch(12.5% 0.027 290), oklch(14% 0.028 290)) !important;
+}
+/* 5. Scroll-progress bar on brass palette (was blue/yellow) */
+#scroll-progress, #progress {
+  background: linear-gradient(90deg, oklch(62% 0.13 58), oklch(80% 0.15 62), oklch(88% 0.13 70)) !important;
+}
