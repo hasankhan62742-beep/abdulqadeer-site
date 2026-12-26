@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap');
+
+/* ZYRION — Lumen (Hallmark) design layer, 26 Dec 2026.
+   Violet-black ground, near-white ink, lowercase Instrument Serif heads,
+   Geist body, one molten brass signal, one rose verb. */
+:root {
+  --surface: oklch(16% 0.03 290);
+  --ink: oklch(12.5% 0.027 290);
+  --ink-2: oklch(16% 0.03 290);
+  --ink-3: oklch(20% 0.032 290);
+  --ivory: oklch(12.5% 0.027 290);
+  --card: oklch(16% 0.03 290);
+  --accent: oklch(80% 0.15 62);
+  --accent-deep: oklch(62% 0.13 58);
+  --lime: oklch(80% 0.15 62);
+  --lime-deep: oklch(62% 0.13 58);
+  --on-ink: oklch(96% 0.01 300);
+  --muted-ink: oklch(78% 0.02 296);
+  --muted-dark: oklch(78% 0.02 296);
+  --muted: oklch(78% 0.02 296);
+  --faint-ink: oklch(69% 0.026 295);
+  --faint-dark: oklch(69% 0.026 295);
+  --line-ink: oklch(27% 0.034 290);
+  --line-dark: oklch(27% 0.034 290);
+  --line: oklch(27% 0.034 290);
+  --font-d: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-b: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow: 0 28px 64px -30px oklch(4% 0.02 290 / 0.8);
+  --g1: linear-gradient(100deg, oklch(80% 0.15 62), oklch(72% 0.15 12));
+  --gt: linear-gradient(92deg, oklch(72% 0.15 12) 0%, oklch(80% 0.15 62) 100%);
+}
+body { background: oklch(12.5% 0.027 290); color: oklch(96% 0.01 300); font-family: var(--font-b); }
+::selection { background: oklch(80% 0.15 62); color: oklch(14% 0.028 290); }
+h1, h2, h3 {
+  font-family: var(--font-d); font-weight: 400;
+  text-transform: lowercase; letter-spacing: -0.015em; line-height: 1.0;
+}
+h1 { font-size: clamp(3rem, 7.5vw, 6.2rem); }
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+.nav-shell { background: oklch(12.5% 0.027 290 / 0.94); border-bottom: 1px solid oklch(27% 0.034 290); }
+.brand-mark {
+  background: linear-gradient(135deg, oklch(80% 0.15 62), oklch(62% 0.13 58));
+  color: oklch(14% 0.028 290); font-family: var(--font-d);
+}
+.brand-name { font-family: var(--font-d); font-size: 1.35rem; letter-spacing: 0; text-transform: lowercase; }
+.btn-primary { background: oklch(80% 0.15 62); color: oklch(14% 0.028 290); }
+.btn-primary:hover { box-shadow: 0 14px 34px oklch(80% 0.15 62 / 0.28); }
+.btn-ghost { border-color: oklch(36% 0.04 292); }
+.btn-ghost:hover { border-color: oklch(80% 0.15 62); }
+#progress { background: oklch(80% 0.15 62); }
+.hero-ambient::before { background: radial-gradient(circle, oklch(80% 0.15 62 / 0.10) 0%, transparent 62%); }
+.hero-ambient::after { background: radial-gradient(circle, oklch(72% 0.15 12 / 0.07) 0%, transparent 62%); }
+[class*="card"] { border-radius: 10px; }
+a:hover { text-decoration-color: oklch(80% 0.15 62); }
+:focus-visible { outline-color: oklch(80% 0.15 62); }
