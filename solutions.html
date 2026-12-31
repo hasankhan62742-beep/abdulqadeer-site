@@ -1011,24 +1011,43 @@ nav{position:relative;background:transparent;border:0;padding:0;min-height:60px;
           }).catch(function () {});
         } catch (e) {}
       }
-      /* ---------- Lead email alert (Cloudflare Worker; silent, never blocks contact) ---------- */
+      /* ---------- Lead email alert (Cloudflare Worker; silent, never blocks contact) ----------
+         Fix 31 Dec 2026: the Worker sends no CORS headers, so an application/json
+         POST died at preflight in the browser (CRM saved, no email — Alex Nguyen
+         lead). text/plain + no-cors is a simple request: no preflight, Worker
+         still parses the JSON body. Dedupe: identical payload within 2 minutes
+         sends one alert only (WA click + Email click + Enter = one email). */
+      var lastAlertKey = '', lastAlertAt = 0;
       function sendLeadAlert() {
         try {
           var hp = document.getElementById('f-hp');
           if (hp && hp.value) return; /* honeypot filled = bot */
+          var body = JSON.stringify({
+            name: fieldVal('f-name'), email: fieldVal('f-email'),
+            business: fieldVal('f-biz'), service: fieldVal('f-goal'),
+            budget: fieldVal('f-budget'), timeline: fieldVal('f-timeline'),
+            message: (fieldVal('f-details') || '').slice(0, 4000)
+          });
+          var now = Date.now();
+          if (body === lastAlertKey && now - lastAlertAt < 120000) return;
+          lastAlertKey = body; lastAlertAt = now;
           fetch('https://zyrion-lead-alert.sahillaghari62742.workers.dev/lead', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: fieldVal('f-name'), email: fieldVal('f-email'),
-              business: fieldVal('f-biz'), service: fieldVal('f-goal'),
-              budget: fieldVal('f-budget'), timeline: fieldVal('f-timeline'),
-              message: (fieldVal('f-details') || '').slice(0, 4000)
-            }),
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: body,
             keepalive: true
           }).catch(function () {});
         } catch (e) {}
       }
+      /* Form submit itself (Enter key) also saves + alerts — no button needed. */
+      var intakeForm = document.getElementById('intake-form');
+      if (intakeForm) intakeForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateIntake()) return;
+        saveLeadToCrm(); sendLeadAlert();
+        showToast('Thanks — your inquiry is saved. We will reply by email.');
+      });
       (document.getElementById('intake-wa')||{addEventListener:function(){}}).addEventListener('click', function () {
         if (!validateIntake()) return;
         saveLeadToCrm(); sendLeadAlert();
@@ -1318,5 +1337,5 @@ for(i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),r:.5+Math.random()*1.4,s
 function f(t){x.clearRect(0,0,W,H);for(i=0;i<N;i++){var p=P[i];if(!rm){p.y-=p.s;p.x+=Math.sin(t*.0004+p.p)*.00008;if(p.y<0)p.y=1;}x.fillStyle='rgba('+p.c+','+(.3+.25*Math.sin(t*.002+p.p))+')';x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.3);x.fill();}if(!rm)requestAnimationFrame(f);}
 requestAnimationFrame(f);})();
 </script>
-</body>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acd177b19fd1470b8d88c2cf6685d36c"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>
