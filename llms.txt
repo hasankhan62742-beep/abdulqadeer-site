@@ -1,8 +1,11 @@
 # ZYRION
 
-> ZYRION is an AI automation agency founded by Abdul Qadeer, an AI/ML engineer, automation specialist and web developer. It builds practical AI systems for small businesses: AI chatbots and receptionists, workflow automation, WhatsApp automation, dashboards, predictive analytics, and custom websites and web applications. The goal is simple: remove busywork so owners save hours every week and never miss a customer.
+> ZYRION is an AI automation agency founded by Muhammad Abdul Qadeer, an AI/ML engineer, automation specialist and web developer. It builds practical AI systems for small businesses: AI chatbots and receptionists, workflow automation, WhatsApp automation, dashboards, predictive analytics, and custom websites and web applications. The goal is simple: remove busywork so owners save hours every week and never miss a customer.
 
 ## Services
+
+- [AI Receptionist](https://abdulqadeerml.com/services/ai-receptionist/): Website and WhatsApp chat receptionist trained only on your business information; phone-call answering is not live yet.
+- [Web Development](https://abdulqadeerml.com/services/web-development/): Fast business websites built to bring inquiries, with form, WhatsApp and booking wired in.
 
 - [Business Automation](https://abdulqadeerml.com/services/business-automation/): Automate repetitive business processes end to end.
 - [AI Chatbot Development](https://abdulqadeerml.com/services/ai-chatbot-development/): Chatbots that answer customers 24/7 on web and WhatsApp.
@@ -21,6 +24,7 @@
 - [Solutions](https://abdulqadeerml.com/solutions): Systems built for how your industry works.
 - [About Abdul Qadeer](https://abdulqadeerml.com/about): Founder of ZYRION, AI/ML engineer and web developer.
 - [Contact](https://abdulqadeerml.com/contact): Book a free strategy call.
+- [Projects](https://abdulqadeerml.com/projects/): 27 live systems, demos and prototypes with honest status labels, plus six detailed case studies (Slotora, Medzyra, FloodGuard AI, GU ThesisTrack, ZYRION MENU, ZYRION POS).
 
 ## Insights
 
