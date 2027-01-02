@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /rest/
 Disallow: /cdn-cgi/
+Disallow: /admin/
 
 # AI answer engines and assistants are welcome to read and cite this site.
 User-agent: GPTBot
@@ -16,5 +17,6 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /rest/
 Disallow: /cdn-cgi/
+Disallow: /admin/
 
 Sitemap: https://abdulqadeerml.com/sitemap.xml
