@@ -103,3 +103,12 @@ main .hero, section.hero {
   border-radius: 0 0 10px 10px; text-decoration: none; transition: top 0.15s ease; }
 .skip-link:focus-visible { top: 0; }
 @media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+/* Phase 9 (2 Jan 2027): footer overflow fix — global clip + footer link wrap.
+   Footer link span was 610px wide, causing sideways scroll on mobile
+   (insights index, privacy). */
+html, body { overflow-x: clip; }
+footer .wrap { flex-wrap: wrap; min-width: 0; }
+footer .wrap > span { display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 18px; min-width: 0; max-width: 100%; }
+footer .wrap > span a { margin-left: 0; }

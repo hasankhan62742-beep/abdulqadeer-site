@@ -124,6 +124,50 @@
   </style>
   <link rel="stylesheet" href="/lumen.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abdulqadeerml.com/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://abdulqadeerml.com/projects/"}]}</script>
+  <style>
+    /* ---------- CHAT ---------- */
+    .chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 85; width: 60px; height: 60px;
+      border-radius: 50%; border: 0; cursor: pointer; background: var(--accent); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 32px rgba(227,178,94, .3); transition: transform .2s ease; }
+    .chat-fab:hover { transform: scale(1.07); }
+    .chat-fab svg { width: 26px; height: 26px; }
+    .chat-win { position: fixed; right: 24px; bottom: 96px; z-index: 85; width: min(384px, calc(100vw - 32px));
+      height: min(560px, calc(100dvh - 130px)); display: none; flex-direction: column; overflow: hidden;
+      background: var(--surface); color: var(--ink); border-radius: 14px; box-shadow: var(--shadow);
+      border: 1px solid var(--line-ink); }
+    .chat-win.open { display: flex; }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 15px 16px;
+      background: var(--ink); color: var(--on-ink); }
+    .chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--ink);
+      display: flex; align-items: center; justify-content: center; font-family: var(--font-d); font-weight: 700; flex: none; }
+    .chat-head b { display: block; font-size: .94rem; }
+    .chat-head small { color: var(--muted-dark); font-size: .72rem; }
+    .chat-close { margin-left: auto; background: none; border: 0; color: var(--muted-dark); font-size: 1.5rem;
+      cursor: pointer; padding: 4px 10px; line-height: 1; }
+    .chat-close:hover { color: var(--on-ink); }
+    .chat-body { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; font-size: .88rem; line-height: 1.55; }
+    .msg.bot { align-self: flex-start; background: rgba(227,178,94,.12); border: 1px solid var(--line-ink); border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: var(--ink); color: var(--surface); border-bottom-right-radius: 4px; }
+    .msg a { color: var(--accent-deep); font-weight: 700; }
+    .msg.user a { color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1.5px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px;
+      padding: 8px 15px; font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .18s ease; }
+    .chip:hover { background: var(--ink); color: var(--accent); }
+    .chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line-ink); background: #111111; }
+    .chat-input input { flex: 1; font: inherit; font-size: .88rem; border: 1px solid var(--line-ink);
+      border-radius: 999px; padding: 11px 15px; background: var(--surface); color: var(--ink); }
+    .chat-input input:focus { outline: none; border-color: var(--ink); }
+    .chat-input button { border: 0; border-radius: 50%; width: 44px; height: 44px; flex: none; cursor: pointer;
+      background: var(--ink); color: var(--accent); font-size: 1.1rem; }
+    @media (max-width: 760px) {
+      .chat-fab { right: 16px; bottom: 16px; }
+      .chat-win { right: 12px; bottom: 88px; }
+    }
+
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -214,6 +258,178 @@
         }
       });
     });
+  </script>
+
+  <button class="chat-fab" id="chat-fab" aria-label="Open chat">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="13" cy="12" r="1.2" fill="currentColor"/><circle cx="17" cy="12" r="1.2" fill="currentColor"/></svg>
+  </button>
+  <div class="chat-win" id="chat-win" role="dialog" aria-label="Site assistant chat">
+    <div class="chat-head">
+      <div class="chat-avatar">Q</div>
+      <div><b>Site Assistant</b><small>AI assistant · replies instantly</small></div>
+      <button class="chat-close" id="chat-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-body" id="chat-body" aria-live="polite"></div>
+    <div class="chat-input">
+      <input id="chat-text" type="text" placeholder="Type your question…" autocomplete="off" aria-label="Type your question" />
+      <button id="chat-send" aria-label="Send">➤</button>
+    </div>
+  </div>
+  <script>
+    /* ---- site assistant chatbot (AI-backed, Cloudflare Worker + Groq) ----
+       SETUP: paste your Worker URL below (after deploying worker.js), then
+       upload this site. If the Worker is unreachable, the bot falls back to
+       the built-in quick answers + WhatsApp/Calendly — never a dead chat. */
+    (function () {
+      'use strict';
+      var WORKER_URL = 'https://qadeer-site-assistant.sahillaghari62742.workers.dev/chat';
+      var CAL = 'https://calendly.com/abdulqadeerml/30min';
+      var WA = 'https://wa.me/923427717288';
+      var fab = document.getElementById('chat-fab');
+      var win = document.getElementById('chat-win');
+      var body = document.getElementById('chat-body');
+      var input = document.getElementById('chat-text');
+      var sendBtn = document.getElementById('chat-send');
+      var opened = false, leadStep = 0, leadName = '', busy = false;
+      var history = []; // {role, content} plain text, last 10 kept
+      function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function linkify(s) {
+        return esc(s).replace(/https?:\/\/[^\s<]+/g, function (u) {
+          var label = u.indexOf('calendly') !== -1 ? 'Book a free review →' : (u.indexOf('wa.me') !== -1 ? 'WhatsApp →' : u);
+          return '<a href="' + u + '" target="_blank" rel="noopener">' + label + '</a>';
+        });
+      }
+      function addMsg(html, who) {
+        var d = document.createElement('div');
+        d.className = 'msg ' + who;
+        d.innerHTML = html;
+        body.appendChild(d);
+        body.scrollTop = body.scrollHeight;
+        return d;
+      }
+      function addChips(list) {
+        var c = document.createElement('div');
+        c.className = 'chips';
+        list.forEach(function (t) {
+          var b = document.createElement('button');
+          b.className = 'chip'; b.type = 'button'; b.textContent = t.label;
+          b.addEventListener('click', function () { c.remove(); handleUser(t.label); });
+          c.appendChild(b);
+        });
+        body.appendChild(c);
+        body.scrollTop = body.scrollHeight;
+      }
+      var QUICK = [
+        { label: 'Services' },
+        { label: 'Book a free call' }
+      ];
+      function greet() {
+        addMsg('Hi! 👋 I&rsquo;m the site assistant — ask me anything about <b>services</b> or <b>booking a free call</b>. I answer from this site, and for anything personal, Abdul replies on WhatsApp.', 'bot');
+        addChips(QUICK);
+      }
+      /* Offline fallback: same quick answers as before, used only when the
+         AI Worker is not configured or unreachable. */
+      var RULES = [
+        { k: ['price', 'pricing', 'cost', 'charge', 'fee', 'rate', 'much'], h: 'Cost depends on scope. After a free strategy call you receive a written scope with fixed deliverables, so the price is agreed before work begins. <a href="/contact">Book a free call →</a>' },
+        { k: ['service', 'offer', 'capabilit', 'what do you do', 'what can you'], h: 'I can help with: <b>1)</b> AI chatbots &amp; receptionists that answer customers 24/7, <b>2)</b> business automation for follow-ups and admin, <b>3)</b> predictive analytics — what will sell, who might leave, <b>4)</b> AI &amp; machine learning that learns from your data, <b>5)</b> dashboards that explain your business in plain words, <b>6)</b> custom web apps built around how you operate, <b>7)</b> management systems for schools and businesses, <b>8)</b> API integrations that connect your tools, <b>9)</b> AI marketing — ads, emails and posts sent on schedule. Which fits your problem?' },
+        { k: ['book', 'call', 'meeting', 'schedule', 'appointment', 'talk', 'review', 'discuss', 'project'], h: 'Grab a free 30-minute slot — no pitch, just a practical look at your data: <a href="' + CAL + '" target="_blank" rel="noopener">Book on Calendly →</a>' },
+        { k: ['whatsapp', 'message you', 'chat with you'], h: 'Fastest way — message me directly: <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp →</a>' },
+        { k: ['timeline', 'how long', 'duration', 'fast'], h: 'A focused first project usually takes <b>2–4 weeks</b> after the free strategy call.' },
+        { k: ['data', 'dataset'], h: 'Usually historical records tied to the outcome — orders for demand, customer activity for churn. In the free review we check whether your data is enough before anything is built.' },
+        { k: ['who are you', 'about you', 'yourself', 'about'], h: 'I&rsquo;m the assistant on Abdul Qadeer&rsquo;s site — he&rsquo;s a machine learning &amp; deep learning engineer who ships working prediction systems, not notebooks, for founders and operations teams.' }
+      ];
+      function fallbackReply(text) {
+        var t = text.toLowerCase();
+        for (var i = 0; i < RULES.length; i++) {
+          var r = RULES[i];
+          for (var j = 0; j < r.k.length; j++) {
+            if (t.indexOf(r.k[j]) !== -1) { addMsg(r.h, 'bot'); return; }
+          }
+        }
+        if (/(^|\s)(hi|hello|hey|salam|salaam)(\s|$)/.test(t)) {
+          addMsg('Hello! 👋 How can I help — services, or booking a free call?', 'bot');
+          addChips(QUICK);
+          return;
+        }
+        addMsg('I want to get this right — for anything specific, <a href="' + WA + '" target="_blank" rel="noopener">message Abdul on WhatsApp</a> and he&rsquo;ll reply personally. Or <a href="' + CAL + '" target="_blank" rel="noopener">book a free review →</a>', 'bot');
+      }
+      function botReply(text) {
+        if (leadStep === 1) {
+          leadName = text.trim().split(' ')[0] || 'there';
+          leadStep = 2;
+          addMsg('Nice to meet you, ' + esc(leadName) + '! What should the model predict? <i>(e.g. churn, demand, fraud…)</i>', 'bot');
+          return;
+        }
+        if (leadStep === 2) {
+          leadStep = 0;
+          var msg = 'Hi! I\'m ' + leadName + ', via your website chat.\nI want a model to predict: ' + text.trim() + '\nPlease tell me the next step.';
+          addMsg('Thanks, ' + esc(leadName) + '! Tap below — WhatsApp opens with your details filled in, just press send. 👇', 'bot');
+          var c = document.createElement('div');
+          c.className = 'chips';
+          var b = document.createElement('a');
+          b.className = 'chip'; b.style.textDecoration = 'none';
+          b.href = WA + '?text=' + encodeURIComponent(msg);
+          b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Send via WhatsApp';
+          c.appendChild(b);
+          body.appendChild(c);
+          body.scrollTop = body.scrollHeight;
+          return;
+        }
+        var t = text.toLowerCase();
+        if (t.indexOf('start') !== -1 || t.indexOf('hire') !== -1 || t.indexOf('work with you') !== -1 || t.indexOf('begin') !== -1) {
+          leadStep = 1;
+          addMsg('Great — let&rsquo;s get your details. What&rsquo;s your name?', 'bot');
+          return;
+        }
+        if (WORKER_URL.indexOf('PASTE-YOUR-WORKER-URL') !== -1) { fallbackReply(text); return; }
+        history.push({ role: 'user', content: text });
+        if (history.length > 10) history = history.slice(-10);
+        var typing = addMsg('<i>typing…</i>', 'bot');
+        busy = true;
+        fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history })
+        }).then(function (res) { return res.json(); }).then(function (data) {
+          typing.remove();
+          busy = false;
+          if (data && data.reply) {
+            history.push({ role: 'assistant', content: data.reply });
+            addMsg(linkify(data.reply), 'bot');
+          } else {
+            fallbackReply(text);
+          }
+        }).catch(function () {
+          typing.remove();
+          busy = false;
+          fallbackReply(text);
+        });
+      }
+      function handleUser(text) {
+        addMsg(esc(text), 'user');
+        var chips = body.querySelector('.chips');
+        if (chips) chips.remove();
+        if (busy) return;
+        setTimeout(function () { botReply(text); }, 450);
+      }
+      function send() {
+        var v = input.value.trim();
+        if (!v) return;
+        input.value = '';
+        handleUser(v);
+      }
+      fab.addEventListener('click', function () {
+        win.classList.toggle('open');
+        if (!opened) { opened = true; greet(); }
+        if (win.classList.contains('open')) setTimeout(function () { input.focus(); }, 300);
+      });
+      (document.getElementById('chat-close')||{addEventListener:function(){}}).addEventListener('click', function () { win.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && win.classList.contains('open')) { win.classList.remove('open'); fab.focus(); }
+      });
+      sendBtn.addEventListener('click', send);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+    })();
   </script>
 <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acd177b19fd1470b8d88c2cf6685d36c"}'></script><!-- Cloudflare Pages Analytics --><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acd177b19fd1470b8d88c2cf6685d36c"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>
