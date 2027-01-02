@@ -155,7 +155,7 @@
       <div class="wrap">
         <span class="eyebrow">PRIVACY POLICY</span>
         <h1>Your information, <span class="accent">explained plainly.</span></h1>
-        <p class="lede">This page describes what this website actually collects, why, and where it goes — based on the technology the site really uses. Last updated: <strong>22 October 2026</strong>.</p>
+        <p class="lede">This page describes what this website actually collects, why, and where it goes — based on the technology the site really uses. Last updated: <strong>2 January 2027</strong>.</p>
       </div>
     </section>
 
@@ -167,27 +167,29 @@
           <div class="card"><h3><span class="n">01</span>Inquiry form details</h3><p>If you use the project inquiry form, the details you type — your name, email, business type, project goal, budget range, timeline and project description — are used to respond to your inquiry. Nothing more.</p></div>
           <div class="card"><h3><span class="n">02</span>Messages you send</h3><p>If you email or message on WhatsApp, the contents of that conversation and your contact details are kept so the conversation can continue and any agreed work can be delivered.</p></div>
           <div class="card"><h3><span class="n">03</span>Basic visit data</h3><p>Like most websites, the hosting provider (Cloudflare) processes standard technical logs — such as IP address, browser type and pages requested — to deliver the site and protect it from abuse.</p></div>
-          <div class="card"><h3><span class="n">04</span>Analytics (if enabled)</h3><p>Google Analytics may be used to understand visits in aggregate — which pages are read, roughly where visitors come from. IP addresses are anonymized, and the data is used to improve the site, not to identify you personally.</p></div>
+          <div class="card"><h3><span class="n">04</span>Analytics</h3><p>Google Analytics is used to understand visits in aggregate — which pages are read, roughly where visitors come from. IP addresses are anonymized, and the data is used to improve the site, not to identify you personally.</p></div>
         </div>
       </section>
 
       <section class="block" aria-labelledby="form">
         <h2 id="form">How the <span class="accent">inquiry form</span> works</h2>
-        <p style="max-width:64ch;color:var(--muted-dark)">The form on this site does not silently send anything. When you press send, it opens WhatsApp or your own email app with your answers pre-filled as a message — the message only leaves your device when <em>you</em> press send inside your own app.</p>
-        <p style="max-width:64ch;color:var(--muted-dark)">When enabled, a copy of the inquiry is also stored in a private CRM database (hosted on Supabase, a cloud database provider) so your request can be tracked and followed up. Access to that database is restricted to the site owner. Your details are used only to respond to your inquiry and, if we agree to work together, to deliver that work. <strong>Your personal data is never sold.</strong></p>
+        <p style="max-width:64ch;color:var(--muted-dark)">When you press a send button, two things happen: a copy of your inquiry is saved to a private inquiry list (below) so it is not lost, and WhatsApp or your own email app opens with your answers pre-filled — that message only leaves your device when you press send inside your own app. An email alert also notifies the site owner that a new inquiry arrived.</p>
+        <p style="max-width:64ch;color:var(--muted-dark)">The inquiry copy is stored in a private CRM database (hosted on Supabase, a cloud database provider) so your request can be tracked and followed up. Access to that database is restricted to the site owner; the public form can only add an inquiry, not read other people's. Your details are used only to respond to your inquiry and, if we agree to work together, to deliver that work. <strong>Your personal data is never sold.</strong></p>
       </section>
 
-      <section class="block" aria-labelledby="cookies">
+      <section class="block" aria-labelledby="chat"><h2 id="chat">Site assistant <span class="accent">(chat)</span></h2>
+<p style="max-width:64ch;color:var(--muted-dark)">The chat assistant on this site is automated — it is not Abdul Qadeer typing live. Messages you type into it are sent to a Cloudflare Worker and an AI model provider (Groq) to generate a reply, using this site's own published information. Please do not paste passwords, payment details or other sensitive information into the chat. If you share contact details in chat so we can follow up, they are used only for that follow-up.</p></section>
+<section class="block" aria-labelledby="cookies">
         <h2 id="cookies">Cookies</h2>
-        <p style="max-width:64ch;color:var(--muted-dark)">This site sets no cookies of its own for visitors. The hosting platform may use essential cookies required for security and delivery. If Google Analytics is enabled, it may set analytics cookies to count visits; these are used in aggregate and are not used for advertising by this site. You can block or delete cookies in your browser settings at any time — the site will still work.</p>
+        <p style="max-width:64ch;color:var(--muted-dark)">This site sets no cookies of its own for visitors. The hosting platform may use essential cookies required for security and delivery. Google Analytics sets analytics cookies to count visits; these are used in aggregate and are not used for advertising by this site. You can block or delete cookies in your browser settings at any time — the site will still work.</p>
       </section>
 
       <section class="block" aria-labelledby="third">
         <h2 id="third">Third-party <span class="accent">services</span></h2>
         <div class="grid2">
           <div class="card"><h3><span class="n">▸</span>Cloudflare</h3><p>Hosts and delivers this website, and processes basic technical logs for security and performance.</p></div>
-          <div class="card"><h3><span class="n">▸</span>Supabase</h3><p>Hosts the private CRM database where inquiries are stored when that feature is enabled.</p></div>
-          <div class="card"><h3><span class="n">▸</span>Calendly</h3><p>If you book a call, scheduling happens on Calendly and is covered by Calendly's own privacy policy.</p></div>
+          <div class="card"><h3><span class="n">▸</span>Supabase</h3><p>Hosts the private CRM database where form inquiries are stored.</p></div>
+          <div class="card"><h3><span class="n">▸</span>Groq</h3><p>Provides the AI model that powers the site assistant chat replies.</p></div><div class="card"><h3><span class="n">▸</span>Calendly</h3><p>If you book a call, scheduling happens on Calendly and is covered by Calendly's own privacy policy.</p></div>
           <div class="card"><h3><span class="n">▸</span>WhatsApp &amp; your email provider</h3><p>If you choose to make contact through them, your message travels through their platforms under their respective policies.</p></div>
         </div>
       </section>
