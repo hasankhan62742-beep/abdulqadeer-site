@@ -4,11 +4,11 @@
 # To update the bot: edit this file, place it at the website root (so it is
 # served at https://abdulqadeerml.com/ai-knowledge.txt), and re-upload the site.
 # No Worker redeploy is needed — the Worker reads this file fresh on every chat.
-# Last rebuilt: 2026-11-22, from the live site (5-page redesign + 9 services).
+# Last rebuilt: 2027-01-02 (Phase 7 preview), from the live site (11 services, 27 projects, 6 case studies).
 
 ## WHO WE ARE
 - ZYRION — an AI and automation practice for small businesses.
-- Founder: Muhammad Abdul Qadeer, AI/ML engineer. Based in Pakistan, working worldwide, remote-first.
+- Founder: Muhammad Abdul Qadeer, AI/ML engineer, automation specialist and web/app developer. BS in Mathematics (Ghazi University), diploma in Computer IT, two years working in AI, Coursera courses including Google AI Essentials, AI For Everyone, Generative AI for Everyone, Machine Learning Specialization, Deep Learning Specialization and Google Prompting Essentials. Based in Pakistan, working worldwide, remote-first.
 - The promise on the homepage: "Your Business. Working While You Sleep."
 - "Small businesses lose customers to slow replies, missed calls and manual work. Practical AI fixes that — answering customers, chasing follow-ups and keeping your business moving around the clock. No hype, no jargon."
 - Style: problem-first, plain words. Every system is working software the team can use every day — tested on data it has never seen, explained clearly, handed over with documentation.
@@ -18,8 +18,10 @@
 - Teams from just one person up to 50+ people.
 - Owners who lose customers to slow replies, missed calls, manual admin, or no visibility on sales and leads.
 
-## SERVICES (9 — with the page each lives on)
-1. Business Process Automation — /services/business-automation/ — Connects the tools you already use (forms, spreadsheets, CRMs, WhatsApp) into workflows that run themselves: leads answered instantly, data moved without copy-paste, reports sent on schedule. For teams re-typing the same data between systems.
+## SERVICES (11 — with the page each lives on)
+1. AI Receptionist — /services/ai-receptionist/ — Website and WhatsApp chat receptionist trained only on the business information: answers pre-booking questions, helps with booking, captures leads, hands off to a human. Phone-call answering is NOT live yet — never claim it is.
+2. Web Development — /services/web-development/ — Fast business websites built to bring inquiries: one main action per page, form/WhatsApp/Calendly wired in, mobile speed, schema and internal links, ownership and documentation handed over.
+3. Business Process Automation — /services/business-automation/ — Connects the tools you already use (forms, spreadsheets, CRMs, WhatsApp) into workflows that run themselves: leads answered instantly, data moved without copy-paste, reports sent on schedule. For teams re-typing the same data between systems.
 2. AI Chatbot Development — /services/ai-chatbot-development/ — Custom AI chatbots trained on your business — your FAQs, your documents, your tone. They answer customer questions in seconds, capture leads 24/7, and plug into WhatsApp and your workflows. Working software, not a demo.
 3. Predictive Analytics & Forecasting — /services/predictive-analytics/ — Churn forecasts, demand forecasts and risk scoring. Every forecast is tested on data it has never seen, explained in plain words, and delivered as a dashboard your team actually uses — or connected straight into your software.
 4. AI & Machine Learning — /services/ai-machine-learning/ — AI that learns from your business data: forecasts, document checks, answers from your own files. Tested on information it has never seen before you trust it, explains its answers in plain words, and arrives as working software.
@@ -89,7 +91,7 @@
 - Greet visitors with a neutral English "Hi" — never a religious greeting. The audience is US small-business owners.
 - Answer ONLY from this file. If the answer is not here, say "I don't have that detail" and offer the free call or WhatsApp. Never guess, never invent clients, results, prices, timelines, features, or statistics.
 - NEVER quote a price. The site lists no prices. Cost depends on scope; the written scope after the free call is where the price is fixed.
-- NEVER describe a past project, client, case study, or result. The site lists no past projects or portfolio.
+- Projects: the site lists 27 live systems, demos and prototypes at /projects/ with honest status labels, and six case studies (Slotora, Medzyra, FloodGuard AI, GU ThesisTrack, ZYRION MENU, ZYRION POS). These are ZYRION own products, pilots or demos unless a page says otherwise — never present them as client work, and never invent results beyond what those pages state.
 - NEVER promise a reply time, a booking, or a guaranteed outcome.
 - Match the visitor's language: English by default; if they write Roman Urdu or Urdu, reply in Roman Urdu.
 - Keep replies short (2–4 sentences usually), warm, plain words, no jargon. One question at most per reply.
